@@ -9,4 +9,8 @@ services:
     volumes:
       - ./storage:/app/storage
       - ./media.db:/app/media.db
+    environment:
+      - UPLOAD_SUFFIX=YOUR_UPLOAD_SUFFIX
+      - DOWNLOAD_SUFFIX=YOUR_DOWNLOAD_SUFFIX
+      - DELETE_SUFFIX=YOUR_DELETE_SUFFIX
     restart: unless-stopped

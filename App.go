@@ -70,8 +70,22 @@ func main() {
 	// 创建并写入模板文件
 	createTemplateFiles(templateDir)
 
+	// 读取认证后缀配置
+	uploadSuffix := os.Getenv("UPLOAD_SUFFIX")
+	if uploadSuffix == "" {
+		uploadSuffix = "upload" // Default for backward compatibility if env not set
+	}
+	downloadSuffix := os.Getenv("DOWNLOAD_SUFFIX")
+	if downloadSuffix == "" {
+		downloadSuffix = "download"
+	}
+	deleteSuffix := os.Getenv("DELETE_SUFFIX")
+	if deleteSuffix == "" {
+		deleteSuffix = "delete"
+	}
+
 	// 创建并写入静态资源文件
-	createStaticFiles(staticDir)
+	createStaticFiles(staticDir, uploadSuffix, downloadSuffix, deleteSuffix)
 
 	// 设置Gin路由器
 	router := gin.Default()
@@ -585,7 +599,7 @@ func createTemplateFiles(templateDir string) {
 }
 
 // 创建静态资源文件
-func createStaticFiles(staticDir string) {
+func createStaticFiles(staticDir, uploadSuffix, downloadSuffix, deleteSuffix string) {
 	// 创建CSS目录
 	cssDir := filepath.Join(staticDir, "css")
 	if err := os.MkdirAll(cssDir, 0755); err != nil {
@@ -916,9 +930,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 let correctCode = '';
                 if (pendingAuthContext) {
                     switch (pendingAuthContext.type) {
-                        case 'upload': correctCode = dateStr + 'zzt'; break;
-                        case 'download': correctCode = dateStr + 'fy'; break;
-                        case 'delete': correctCode = dateStr + 'zztfy'; break;
+                        case 'upload': correctCode = dateStr + '__UPLOAD_SUFFIX__'; break;
+                        case 'download': correctCode = dateStr + '__DOWNLOAD_SUFFIX__'; break;
+                        case 'delete': correctCode = dateStr + '__DELETE_SUFFIX__'; break;
                     }
                 }
                 
@@ -1418,6 +1432,11 @@ document.addEventListener('DOMContentLoaded', function() {
 	if err := os.WriteFile(filepath.Join(cssDir, "style.css"), []byte(cssContent), 0644); err != nil {
 		log.Fatalf("Failed to create CSS file: %v", err)
 	}
+
+	// 注入配置到JS
+	jsContent = strings.Replace(jsContent, "__UPLOAD_SUFFIX__", uploadSuffix, 1)
+	jsContent = strings.Replace(jsContent, "__DOWNLOAD_SUFFIX__", downloadSuffix, 1)
+	jsContent = strings.Replace(jsContent, "__DELETE_SUFFIX__", deleteSuffix, 1)
 
 	// 写入JS文件
 	if err := os.WriteFile(filepath.Join(jsDir, "app.js"), []byte(jsContent), 0644); err != nil {

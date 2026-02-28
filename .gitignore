@@ -25,6 +25,9 @@ prepare_git.py
 fix_hints.py
 fix_template.py
 update_v6.py
+update_env_auth.py
+make_app_safe.py
+sanitize_for_git.py
 
 # Binaries
 media-manager
@@ -33,3 +36,5 @@ web_app
 
 # Backups
 App.go.*
+docker-compose.yml.secret
+src_backup/
