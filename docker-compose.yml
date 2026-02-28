@@ -10,7 +10,7 @@ services:
       - ./storage:/app/storage
       - ./media.db:/app/media.db
     environment:
-      - UPLOAD_SUFFIX=YOUR_UPLOAD_SUFFIX
-      - DOWNLOAD_SUFFIX=YOUR_DOWNLOAD_SUFFIX
-      - DELETE_SUFFIX=YOUR_DELETE_SUFFIX
+      - UPLOAD_SUFFIX=${UPLOAD_SUFFIX}
+      - DOWNLOAD_SUFFIX=${DOWNLOAD_SUFFIX}
+      - DELETE_SUFFIX=${DELETE_SUFFIX}
     restart: unless-stopped

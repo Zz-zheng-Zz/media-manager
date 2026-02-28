@@ -19,7 +19,7 @@ ENV CGO_CFLAGS="-D_LARGEFILE64_SOURCE"
 RUN go mod tidy && go mod download
 
 # 构建应用
-RUN go build -o media-manager App.go
+RUN go build -o media-manager .
 
 # 运行阶段
 FROM alpine:latest
