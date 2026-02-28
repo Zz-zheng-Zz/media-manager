@@ -22,3 +22,14 @@ update_auth.py
 update_custom_auth.py
 update_viewer.py
 prepare_git.py
+fix_hints.py
+fix_template.py
+update_v6.py
+
+# Binaries
+media-manager
+app
+web_app
+
+# Backups
+App.go.*
