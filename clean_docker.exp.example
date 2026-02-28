@@ -1,0 +1,37 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+set host "YOUR_SERVER_IP"
+set user "root"
+set password "YOUR_PASSWORD"
+set remote_dir "/root/media-manager"
+
+# SSH into server and clean Docker
+spawn ssh -o StrictHostKeyChecking=no $user@$host "cd $remote_dir && \
+    echo '=== 清理前磁盘使用情况 ===' && \
+    df -h && \
+    echo '' && \
+    echo '=== 停止容器 ===' && \
+    docker compose down && \
+    echo '' && \
+    echo '=== 清理Docker构建缓存 ===' && \
+    docker builder prune -af && \
+    echo '' && \
+    echo '=== 清理未使用的Docker镜像 ===' && \
+    docker image prune -af && \
+    echo '' && \
+    echo '=== 清理Docker系统 ===' && \
+    docker system prune -af && \
+    echo '' && \
+    echo '=== 重新启动容器 ===' && \
+    docker compose up -d && \
+    echo '' && \
+    echo '=== 清理后磁盘使用情况 ===' && \
+    df -h && \
+    echo '' && \
+    echo '清理完成！'"
+
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof

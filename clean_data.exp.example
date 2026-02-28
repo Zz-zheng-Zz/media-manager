@@ -1,0 +1,22 @@
+#!/usr/bin/expect -f
+
+set timeout 60
+set host "YOUR_SERVER_IP"
+set user "root"
+set password "YOUR_PASSWORD"
+set remote_dir "/root/media-manager"
+
+# SSH into server and clean data
+spawn ssh -o StrictHostKeyChecking=no $user@$host "cd $remote_dir && \
+    rm -f media.db && \
+    touch media.db && \
+    rm -rf storage/* && \
+    mkdir -p storage/thumbnails && \
+    mkdir -p storage/compressed && \
+    docker compose restart && \
+    echo 'Data cleaned successfully!'"
+
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof

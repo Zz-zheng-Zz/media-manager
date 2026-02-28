@@ -1,0 +1,14 @@
+#!/usr/bin/expect -f
+
+set timeout 60
+set host "YOUR_SERVER_IP"
+set user "root"
+set password "YOUR_PASSWORD"
+set remote_file "/root/media-manager/App.go"
+set local_file "App.go.server"
+
+spawn scp -o StrictHostKeyChecking=no $user@$host:$remote_file $local_file
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof

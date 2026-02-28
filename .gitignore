@@ -1,0 +1,24 @@
+# Sensitive Scripts
+*.exp
+!*.exp.example
+
+# System files
+.DS_Store
+*.bak
+*.swp
+__pycache__/
+*.pyc
+
+# Local Data
+storage/
+!storage/.gitkeep
+media.db
+
+# Logs
+*.log
+
+# Helper scripts (local use only)
+update_auth.py
+update_custom_auth.py
+update_viewer.py
+prepare_git.py

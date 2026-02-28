@@ -1,0 +1,13 @@
+#!/usr/bin/expect -f
+
+set timeout 20
+set host "YOUR_SERVER_IP"
+set user "root"
+set password "YOUR_PASSWORD"
+
+spawn ssh -o StrictHostKeyChecking=no $user@$host "cat /etc/os-release"
+expect {
+    "password:" { send "$password\r" }
+    timeout { puts "Connection timed out"; exit 1 }
+}
+expect eof

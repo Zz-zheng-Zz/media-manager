@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+
+set timeout 60
+set host "YOUR_SERVER_IP"
+set user "root"
+set password "YOUR_PASSWORD"
+set remote_dir "/root/media-manager"
+
+# SSH into server and check final disk usage
+spawn ssh -o StrictHostKeyChecking=no $user@$host "cd $remote_dir && \
+    echo '=== 最终磁盘使用情况 ===' && \
+    df -h"
+
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof

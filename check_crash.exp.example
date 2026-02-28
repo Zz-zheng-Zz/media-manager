@@ -1,0 +1,11 @@
+#!/usr/bin/expect -f
+set timeout 20
+set host "YOUR_SERVER_IP"
+set user "root"
+set password "YOUR_PASSWORD"
+
+spawn ssh -o StrictHostKeyChecking=no $user@$host "docker ps -a | grep media-manager && docker logs media-manager --tail 20"
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof

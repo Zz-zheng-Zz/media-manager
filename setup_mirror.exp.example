@@ -1,0 +1,27 @@
+#!/usr/bin/expect -f
+
+set timeout 30
+set host "YOUR_SERVER_IP"
+set user "root"
+set password "YOUR_PASSWORD"
+
+# Create /etc/docker directory
+spawn ssh -o StrictHostKeyChecking=no $user@$host "mkdir -p /etc/docker"
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof
+
+# Upload daemon.json
+spawn scp -o StrictHostKeyChecking=no daemon.json $user@$host:/etc/docker/daemon.json
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof
+
+# Restart Docker
+spawn ssh -o StrictHostKeyChecking=no $user@$host "systemctl daemon-reload && systemctl restart docker"
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof

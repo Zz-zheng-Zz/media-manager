@@ -1,0 +1,21 @@
+#!/usr/bin/expect -f
+
+set timeout 120
+set host "YOUR_SERVER_IP"
+set user "root"
+set password "YOUR_PASSWORD"
+set remote_dir "/root/media-manager"
+
+# SSH into server and restart service
+spawn ssh -o StrictHostKeyChecking=no $user@$host "cd $remote_dir && \
+    echo '=== 启动Docker容器 ===' && \
+    docker compose up -d && \
+    sleep 5 && \
+    echo '' && \
+    echo '=== Docker容器状态 ===' && \
+    docker compose ps"
+
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof

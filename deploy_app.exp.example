@@ -1,0 +1,51 @@
+#!/usr/bin/expect -f
+
+set timeout 1200
+set host "YOUR_SERVER_IP"
+set user "root"
+set password "YOUR_PASSWORD"
+set remote_dir "/root/media-manager"
+
+# Create remote directory
+spawn ssh -o StrictHostKeyChecking=no $user@$host "mkdir -p $remote_dir"
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof
+
+# Upload files using scp
+# Upload Dockerfile
+spawn scp -o StrictHostKeyChecking=no Dockerfile $user@$host:$remote_dir/
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof
+
+# Upload docker-compose.yml
+spawn scp -o StrictHostKeyChecking=no docker-compose.yml $user@$host:$remote_dir/
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof
+
+# Upload App.go
+spawn scp -o StrictHostKeyChecking=no App.go $user@$host:$remote_dir/
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof
+
+# Upload go.mod
+spawn scp -o StrictHostKeyChecking=no go.mod $user@$host:$remote_dir/
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof
+
+# Deploy and Run
+spawn ssh -o StrictHostKeyChecking=no $user@$host "cd $remote_dir && docker compose down && docker compose up -d --build"
+expect {
+    "password:" { send "$password\r" }
+    timeout { puts "\nTimeout during deployment"; exit 1 }
+}
+expect eof

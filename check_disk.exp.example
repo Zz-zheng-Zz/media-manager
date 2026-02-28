@@ -1,0 +1,26 @@
+#!/usr/bin/expect -f
+
+set timeout 60
+set host "YOUR_SERVER_IP"
+set user "root"
+set password "YOUR_PASSWORD"
+set remote_dir "/root/media-manager"
+
+# SSH into server and check disk usage
+spawn ssh -o StrictHostKeyChecking=no $user@$host "cd $remote_dir && \
+    echo '=== 磁盘使用情况 ===' && \
+    df -h && \
+    echo '' && \
+    echo '=== 当前目录大小 ===' && \
+    du -sh . && \
+    echo '' && \
+    echo '=== storage目录大小 ===' && \
+    du -sh storage 2>/dev/null || echo 'storage目录不存在或为空' && \
+    echo '' && \
+    echo '=== Docker占用空间 ===' && \
+    docker system df 2>/dev/null || echo 'Docker信息获取失败'"
+
+expect {
+    "password:" { send "$password\r" }
+}
+expect eof
